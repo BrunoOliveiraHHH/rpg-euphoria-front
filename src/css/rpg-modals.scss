@@ -1,0 +1,233 @@
+@use 'sass:color';
+
+$rpg-colors: (
+  primary: #ff6b35,
+  secondary: #4ecdc4,
+  danger: #c94c4c,
+  warning: #ff9800,
+  success: #4caf50,
+  info: #2196f3,
+  gold: #ffd700,
+  silver: #c0c0c0,
+  brown: #8b4513,
+  parchment: #f5e8c8,
+  wood: #8b4513,
+);
+
+$rpg-gradients: (
+  primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%),
+  secondary: linear-gradient(135deg, #0f2d2b 0%, #1a4a47 100%),
+  danger: linear-gradient(135deg, #2d0b0b 0%, #4a1414 100%),
+  warning: linear-gradient(135deg, #2d2b0b 0%, #4a4714 100%),
+  success: linear-gradient(135deg, #0b2d0b 0%, #144a14 100%),
+  info: linear-gradient(135deg, #0b1a2d 0%, #14284a 100%),
+  header: linear-gradient(to right, #8b4513 0%, #a0522d 100%),
+  body: linear-gradient(to bottom, #f5e8c8 0%, #e6d2a9 100%),
+  actions: linear-gradient(to bottom, #e6d2a9 0%, #d2b48c 100%),
+);
+
+// Mixins SCSS
+@mixin rpg-text-shadow($color) {
+  text-shadow: 0 0 10px rgba($color, 0.5);
+}
+
+@mixin rpg-button-hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+@mixin rpg-button-active {
+  transform: translateY(0);
+}
+
+// Helper functions to replace deprecated darken/lighten
+@function rpg-darken($color, $amount) {
+  @return color.adjust($color, $lightness: -$amount);
+}
+
+@function rpg-lighten($color, $amount) {
+  @return color.adjust($color, $lightness: $amount);
+}
+
+// Modais RPG - Estilos Globais
+.rpg-modal {
+  border: 3px solid;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+
+  @each $name, $color in $rpg-colors {
+    &.rpg-modal-#{'' + $name} {
+      border-color: $color;
+      background: map-get($rpg-gradients, $name);
+    }
+  }
+}
+
+.rpg-modal-header {
+  background: map-get($rpg-gradients, header);
+  border-bottom: 2px solid rpg-darken(map-get($rpg-colors, wood), 10%);
+  padding: 16px 20px;
+
+  .text-gold {
+    color: map-get($rpg-colors, gold);
+    @include rpg-text-shadow(map-get($rpg-colors, gold));
+  }
+
+  .text-silver {
+    color: map-get($rpg-colors, silver);
+  }
+}
+
+.rpg-modal-body {
+  background: map-get($rpg-gradients, body);
+  color: rpg-darken(map-get($rpg-colors, brown), 10%);
+  padding: 20px;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+
+  .rpg-dialog-text {
+    margin: 8px 0;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    color: rpg-darken(map-get($rpg-colors, brown), 15%);
+  }
+}
+
+.rpg-modal-actions {
+  background: map-get($rpg-gradients, actions);
+  border-top: 2px solid map-get($rpg-colors, wood);
+  padding: 16px 20px;
+}
+
+// Botões RPG Globais
+.rpg-button {
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 2px solid;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  padding: 8px 16px;
+  min-width: 100px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  &:hover::before {
+    left: 100%;
+  }
+
+  @each $name, $color in $rpg-colors {
+    &.rpg-button-#{$name} {
+      background: linear-gradient(45deg, $color, rpg-lighten($color, 10%));
+      border-color: rpg-darken($color, 10%);
+      color: white;
+
+      &:hover {
+        @include rpg-button-hover;
+        background: linear-gradient(45deg, rpg-lighten($color, 10%), $color);
+      }
+
+      &:active {
+        @include rpg-button-active;
+      }
+    }
+  }
+}
+
+// Textos RPG
+.text-gold {
+  color: map-get($rpg-colors, gold) !important;
+  @include rpg-text-shadow(map-get($rpg-colors, gold));
+}
+
+.text-silver {
+  color: map-get($rpg-colors, silver) !important;
+}
+
+.text-brown {
+  color: map-get($rpg-colors, brown) !important;
+}
+
+.text-blight {
+  color: rpg-lighten(map-get($rpg-colors, danger), 10%) !important;
+}
+
+// Ícones RPG
+.rpg-icon {
+  font-size: 1.2em;
+  margin-right: 8px;
+}
+
+// Formulários RPG
+.rpg-input,
+.rpg-select,
+.rpg-textarea {
+  .q-field__control {
+    background: rgba(map-get($rpg-colors, parchment), 0.9);
+    border-radius: 4px;
+    border: 1px solid map-get($rpg-colors, wood);
+
+    &::before {
+      border-bottom: 1px solid map-get($rpg-colors, wood);
+    }
+  }
+
+  .q-field__label {
+    color: map-get($rpg-colors, brown);
+    font-weight: bold;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+  }
+
+  .q-field__native,
+  .q-field__input {
+    color: rpg-darken(map-get($rpg-colors, brown), 15%);
+    font-family: 'Cinzel', 'Times New Roman', serif;
+  }
+}
+
+// Badges RPG
+.rpg-badge {
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 12px;
+  border: 1px solid;
+  font-size: 0.8rem;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+
+  @each $name, $color in $rpg-colors {
+    &.rpg-badge-#{$name} {
+      background: linear-gradient(45deg, $color, rpg-lighten($color, 10%));
+      border-color: rpg-darken($color, 10%);
+      color: white;
+    }
+  }
+}
+
+// Tooltips RPG
+.rpg-tooltip {
+  font-size: 0.8rem;
+  background: map-get($rpg-colors, brown);
+  color: white;
+  border: 1px solid rpg-darken(map-get($rpg-colors, wood), 10%);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+}
+
+// Loading RPG
+.rpg-loading {
+  background: rgba(26, 26, 46, 0.9);
+
+  .text-gold {
+    color: map-get($rpg-colors, gold);
+    @include rpg-text-shadow(map-get($rpg-colors, gold));
+  }
+}

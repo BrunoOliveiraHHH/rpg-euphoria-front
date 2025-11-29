@@ -1,22 +1,43 @@
 <template>
-  <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
+  <q-layout view="lHh Lpr lFf" class="rpg-layout">
+    <q-header elevated class="rpg-header">
       <q-toolbar>
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
+        <q-btn
+          flat
+          dense
+          round
+          icon="menu"
+          aria-label="Menu"
+          class="rpg-menu-btn"
+          @click="toggleLeftDrawer"
+        />
 
-        <q-toolbar-title> Quasar App </q-toolbar-title>
+        <q-toolbar-title class="rpg-title">
+          <div class="row items-center">
+            <q-icon name="auto_awesome" size="28px" class="q-mr-sm text-gold" />
+            <span class="text-gold">RPG EUPHORIA</span>
+          </div>
+        </q-toolbar-title>
 
-        <div>Quasar v{{ $q.version }}</div>
+        <div class="rpg-version text-silver">Nível {{ $q.version }}</div>
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
-      <q-list>
-        <q-item-label header> Essential Links </q-item-label>
+    <RpgDrawer
+      :model-value="leftDrawerOpen"
+      @logout="abrirLogout"
+      @update:model-value="leftDrawerOpen = $event"
+    />
 
-        <EssentialLink v-for="link in linksList" :key="link.title" v-bind="link" />
-      </q-list>
-    </q-drawer>
+    <RpgDialog
+      v-model="logoutModal"
+      type="danger"
+      title="Sair do Reino"
+      message="Tem certeza que deseja abandonar o reino?"
+      confirm-label="Sim, sair"
+      cancel-label="Cancelar"
+      @confirm="confirmarLogout"
+    />
 
     <q-page-container>
       <router-view />
@@ -26,56 +47,26 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import EssentialLink, { type EssentialLinkProps } from 'components/EssentialLink.vue';
-
-const linksList: EssentialLinkProps[] = [
-  {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
-  },
-  {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
-  },
-  {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
-  },
-  {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
-  },
-];
+import RpgDrawer from 'components/RpgDrawer.vue';
+import RpgDialog from 'src/components/RpgDialog.vue';
+import { useAuthenticationStore } from 'src/stores/authenticationStore';
+import { useRouter } from 'vue-router';
 
 const leftDrawerOpen = ref(false);
+const logoutModal = ref(false);
+const auth = useAuthenticationStore();
+const router = useRouter();
 
 function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value;
 }
+
+const abrirLogout = () => {
+  logoutModal.value = true;
+};
+
+const confirmarLogout = async () => {
+  auth.logout(); // limpar token, usuário, permissões...
+  await router.push({ name: 'login' });
+};
 </script>

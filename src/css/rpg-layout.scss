@@ -1,0 +1,165 @@
+// Layout Principal
+.rpg-layout {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+}
+
+// Header
+.rpg-header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+  border-bottom: 2px solid #8b4513;
+
+  .rpg-title {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+
+  .rpg-menu-btn {
+    color: #ffd700;
+
+    &:hover {
+      background: rgba(255, 215, 0, 0.1);
+    }
+  }
+
+  .rpg-version {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.9rem;
+  }
+}
+
+// Drawer
+.rpg-drawer {
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%) !important;
+  border-right: 2px solid #8b4513 !important;
+
+  .q-drawer__content {
+    background: transparent;
+  }
+
+  // Header do Drawer
+  .rpg-drawer-header {
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    padding: 16px 0;
+
+    .rpg-avatar {
+      background: linear-gradient(45deg, #ffd700, #ffed4e);
+      border: 2px solid #654321;
+    }
+  }
+
+  // Separador
+  .rpg-separator {
+    background: linear-gradient(90deg, transparent, #8b4513, transparent);
+    height: 1px;
+    margin: 8px 0;
+  }
+
+  // Lista de Menu
+  .rpg-menu-list {
+    background: transparent;
+
+    .rpg-menu-header {
+      color: #ffd700;
+      font-family: 'Cinzel', 'Times New Roman', serif;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .rpg-menu-item {
+      margin: 4px 8px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+
+      .rpg-menu-icon {
+        color: #c0c0c0;
+      }
+
+      .q-item__label {
+        font-family: 'Cinzel', 'Times New Roman', serif;
+
+        &:first-child {
+          color: #ffd700;
+          font-weight: bold;
+          font-size: 0.9rem;
+        }
+
+        &:last-child {
+          color: #c0c0c0;
+          font-size: 0.75rem;
+        }
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, rgba(139, 69, 19, 0.3) 0%, rgba(160, 82, 45, 0.2) 100%);
+        border-color: #8b4513;
+
+        .rpg-menu-icon {
+          color: #ffd700;
+        }
+      }
+
+      &.q-item--active {
+        background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+        border-color: #ffd700;
+
+        .rpg-menu-icon {
+          color: #ffd700;
+        }
+
+        .q-item__label:first-child {
+          color: #ffffff;
+        }
+
+        .q-item__label:last-child {
+          color: #ffed4e;
+        }
+      }
+    }
+  }
+
+  // Footer do Drawer
+  .rpg-drawer-footer {
+    margin-top: auto;
+
+    .text-caption {
+      font-family: 'Cinzel', 'Times New Roman', serif;
+    }
+  }
+}
+
+// Cores de Texto Globais
+.text-gold {
+  color: #ffd700 !important;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.text-silver {
+  color: #c0c0c0 !important;
+}
+
+.text-brown {
+  color: #8b4513 !important;
+}
+
+// Scrollbar Personalizada
+.rpg-drawer .q-scrollarea__thumb {
+  background: linear-gradient(135deg, #8b4513, #a0522d);
+  border-radius: 4px;
+
+  &:hover {
+    background: linear-gradient(135deg, #a0522d, #cd853f);
+  }
+}
+
+// Transições Suaves
+.rpg-drawer {
+  transition: all 0.3s ease;
+}
+
+.rpg-menu-item {
+  transition: all 0.3s ease;
+}

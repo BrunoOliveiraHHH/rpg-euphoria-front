@@ -1,1 +1,213 @@
-// app global css in SCSS form
+.rpg-background {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+}
+
+.rpg-title {
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+}
+
+.rpg-subtitle {
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+}
+
+// Pergaminho
+.rpg-parchment {
+  background: linear-gradient(to bottom, #f5e8c8 0%, #e6d2a9 100%);
+  border: 2px solid #8b4513;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+}
+
+.rpg-parchment-header {
+  background: linear-gradient(to right, #8b4513 0%, #a0522d 100%);
+  border-bottom: 2px solid #654321;
+}
+
+// Tabela de Madeira
+.rpg-wooden-table {
+  background: linear-gradient(135deg, #8b4513 0%, #a0522d 50%, #cd853f 100%);
+  border: 3px solid #654321;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.rpg-table-header {
+  background: linear-gradient(to right, #654321 0%, #8b4513 100%);
+  border-bottom: 3px solid #3d2b1f;
+}
+
+.rpg-separator {
+  background: #3d2b1f;
+  height: 2px;
+}
+
+.rpg-table {
+  background: transparent;
+
+  :deep(.q-table__top) {
+    background: transparent;
+    border: none;
+  }
+
+  :deep(.q-table thead th) {
+    background: linear-gradient(to bottom, #d2b48c 0%, #bc9a6a 100%);
+    color: #3d2b1f;
+    font-weight: bold;
+    font-size: 1rem;
+    border: 1px solid #8b4513;
+  }
+
+  :deep(.q-table tbody td) {
+    background: rgba(245, 232, 200, 0.9);
+    border: 1px solid #d2b48c;
+    color: #3d2b1f;
+    font-weight: 500;
+  }
+
+  :deep(.q-table tbody tr:hover td) {
+    background: rgba(255, 215, 0, 0.2) !important;
+  }
+}
+
+// Botões de Ação específicos da tabela
+.rpg-action-btn {
+  border: 1px solid;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+
+  &.rpg-action-info {
+    background: #2196f3;
+    border-color: #1976d2;
+    color: white;
+  }
+
+  &.rpg-action-warning {
+    background: #ff9800;
+    border-color: #f57c00;
+    color: white;
+  }
+
+  &.rpg-action-success {
+    background: #4caf50;
+    border-color: #388e3c;
+    color: white;
+  }
+
+  &.rpg-action-danger {
+    background: #f44336;
+    border-color: #d32f2f;
+    color: white;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// Classes RPG específicas
+.rpg-class-badge {
+  font-weight: bold;
+  color: #8b4513;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+}
+
+// Loading específico
+.rpg-loading {
+  background: rgba(26, 26, 46, 0.9);
+}
+
+// Inputs e Selects específicos da página
+.rpg-input,
+.rpg-select {
+  :deep(.q-field__control) {
+    background: rgba(245, 232, 200, 0.9);
+    border-radius: 4px;
+    border: 1px solid #8b4513;
+  }
+
+  :deep(.q-field__label) {
+    color: #8b4513;
+    font-weight: bold;
+  }
+}
+
+.aba-content {
+  min-height: 400px;
+  background-color: #d2b48c;
+  padding: 16px;
+}
+
+:deep(.q-tabs) {
+  background-color: #d2b48c;
+}
+
+:deep(.q-tab--active) {
+  background-color: #d2b48c;
+  border-radius: 8px 8px 0 0;
+}
+
+.rpg-login-container {
+  @extend .rpg-card !optional;
+  width: 420px;
+  margin: auto;
+  margin-top: 8vh;
+  padding: 2rem;
+  backdrop-filter: blur(6px);
+}
+
+.rpg-title {
+  @extend .rpg-title;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.rpg-login-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rpg-input {
+  .q-field__label {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+.rpg-actions {
+  text-align: center;
+}
+
+.rpg-btn {
+  width: 100%;
+}
+
+.rpg-error {
+  color: #ffb4b4;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.rpg-menu-logout {
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.rpg-menu-logout:hover {
+  background: rgba(255, 0, 0, 0.15);
+}

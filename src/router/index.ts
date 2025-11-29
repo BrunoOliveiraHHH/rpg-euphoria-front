@@ -6,17 +6,9 @@ import {
   createWebHistory,
 } from 'vue-router';
 import routes from './routes';
+import { useAuthenticationStore } from 'src/stores/authenticationStore';
 
-/*
- * If not building with SSR mode, you can
- * directly export the Router instantiation;
- *
- * The function below can be async too; either use
- * async/await or return a Promise which resolves
- * with the Router instance.
- */
-
-export default defineRouter(function (/* { store, ssrContext } */) {
+export default defineRouter(function () {
   const createHistory = process.env.SERVER
     ? createMemoryHistory
     : process.env.VUE_ROUTER_MODE === 'history'
@@ -26,11 +18,42 @@ export default defineRouter(function (/* { store, ssrContext } */) {
   const Router = createRouter({
     scrollBehavior: () => ({ left: 0, top: 0 }),
     routes,
-
-    // Leave this as is and make changes in quasar.conf.js instead!
-    // quasar.conf.js -> build -> vueRouterMode
-    // quasar.conf.js -> build -> publicPath
     history: createHistory(process.env.VUE_ROUTER_BASE),
+  });
+
+  Router.beforeEach((to) => {
+    const auth = useAuthenticationStore();
+
+    // DEBUG: Log para verificar as rotas
+    console.log('=== ROUTE GUARD ===');
+    console.log('To:', to.name, 'Path:', to.path);
+    console.log(
+      'Matched routes:',
+      to.matched.map((r) => ({ name: r.name, meta: r.meta })),
+    );
+    console.log('User authenticated:', auth.estaAutenticado);
+
+    if (typeof to.meta.title === 'string') {
+      document.title = to.meta.title;
+    } else {
+      document.title = 'RPG - Euphoria';
+    }
+
+    // 🔥 CORREÇÃO: Verifica se ALGUMA das rotas no matched é pública
+    const isPublic = to.matched.some((record) => record.meta.public);
+
+    console.log('Is public route:', isPublic);
+
+    if (isPublic) {
+      return true;
+    }
+
+    if (!auth.estaAutenticado) {
+      console.log('Redirecting to login');
+      return { name: 'login' };
+    }
+
+    return true;
   });
 
   return Router;
